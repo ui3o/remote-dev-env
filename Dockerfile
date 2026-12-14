@@ -9,13 +9,16 @@ EXPOSE 7681
 EXPOSE 80/tcp 443/tcp 53/udp
 
 # install base packages host
+COPY config/etc/yum.repos.d /etc/yum.repos.d
 RUN dnf upgrade -y && dnf install -y dnf-plugins-core
 RUN dnf copr enable -y varlad/zellij && dnf copr enable -y totalfreak/lazygit
 RUN dnf install -y binutils rsync mandoc ncat \
     openssh sshd openssl ca-certificates gnupg2 net-tools git-lfs cmatrix cowsay wget \
     htop sssd procps-ng ncdu xz nnn ranger zsh git neovim tmux \
     fzf make tree unzip podman fuse-overlayfs less zellij ripgrep lazygit lsof golang \
-    telnet iputils zlib-devel zip musl-gcc hostname socat dnsmasq jq krb5-workstation fd-find file python3-devel umoci
+    telnet iputils zlib-devel zip musl-gcc hostname socat dnsmasq jq krb5-workstation fd-find file python3-devel umoci \
+    azure-cli kubectl
+RUN az aks install-cli
 RUN ln -sf /usr/bin/musl-gcc /usr/bin/x86_64-linux-musl-gcc
 # Add macro to disable signature checks
 RUN echo '%_pkgverify_level none' >> /etc/rpm/macros
